@@ -36,7 +36,15 @@
     n=String(n||'0');
     if(n!=='0'){
       body.classList.add('has-bg');
-      body.style.setProperty('--reader-bg','url("../assets/img/backgrounds/bg_'+String(n).padStart(2,'0')+'.jpg")');
+      var src='../assets/img/backgrounds/bg_'+String(n).padStart(2,'0')+'.jpg';
+      body.style.setProperty('--reader-bg','url("'+src+'")');
+      // 读取底图真实比例：让图片高度=文章高度、宽度按比例，绝不拉伸
+      var probe=new Image();
+      probe.onload=function(){
+        if(probe.naturalWidth&&probe.naturalHeight)
+          body.style.setProperty('--bg-ratio',(probe.naturalHeight/probe.naturalWidth).toFixed(4));
+      };
+      probe.src=src;
     }else{
       body.classList.remove('has-bg');
       body.style.setProperty('--reader-bg','none');

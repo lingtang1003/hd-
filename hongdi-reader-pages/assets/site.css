@@ -95,8 +95,9 @@ body.night .reader-deco{background:linear-gradient(120deg,#3b2429 0%,#2b2440 45%
 html{background:var(--paper)}
 html.night{--paper:#1f1d1a}
 body.has-bg{background-image:linear-gradient(rgba(250,249,247,.82),rgba(250,249,247,.82)),var(--reader-bg)!important;
-  background-size:100% 100%!important;background-position:top center!important;
-  background-attachment:scroll!important;background-repeat:no-repeat!important;min-height:100vh}
+  background-size:100% 100%,auto 100%!important;background-position:center,top center!important;
+  background-attachment:scroll!important;background-repeat:no-repeat!important;
+  min-height:calc(100vw * var(--bg-ratio,1.772))!important}
 body.night.has-bg{background-image:linear-gradient(rgba(31,29,26,.90),rgba(31,29,26,.90)),var(--reader-bg)!important}
 .bg-panel{position:fixed;right:22px;bottom:76px;z-index:21;width:250px;max-height:78vh;overflow:auto;
   background:var(--card);border:1px solid var(--oat);border-radius:24px;padding:14px;box-shadow:var(--clay-shadow)}
