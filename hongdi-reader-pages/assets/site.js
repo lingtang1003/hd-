@@ -4,7 +4,7 @@
   var fs=parseInt(localStorage.getItem('hongdi-fs')||'19',10);
   document.documentElement.style.setProperty('--reader-fs',fs+'px');
   var night=localStorage.getItem('hongdi-night')==='1';
-  if(night) body.classList.add('night');
+  if(night){ body.classList.add('night'); document.documentElement.classList.add('night'); }
   var nb=document.getElementById('btn-night');
   if(nb) nb.textContent=night?'☀':'☾';
   document.getElementById('btn-smaller').addEventListener('click',function(){
@@ -15,6 +15,7 @@
   });
   if(nb) nb.addEventListener('click',function(){
     body.classList.toggle('night');var on=body.classList.contains('night');
+    document.documentElement.classList.toggle('night',on);
     localStorage.setItem('hongdi-night',on?'1':'0');nb.textContent=on?'☀':'☾';
   });
   var bar=document.querySelector('.progress');

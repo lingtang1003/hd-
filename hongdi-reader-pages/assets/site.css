@@ -91,8 +91,12 @@ body.night .reader-deco{background:linear-gradient(120deg,#3b2429 0%,#2b2440 45%
 .toolbar button:hover{transform:rotate(-8deg) translateY(-4px);box-shadow:rgba(0,0,0,1) -7px 7px}
 .toolbar button.is-active{background:#ffedbe;border-color:#9d6a09}
 /* 阅读底图：在浅色纸面上透出钢琴纹理，夜间自动减弱 */
+/* 底图贴合整篇文档：页面顶=图顶、页面底=图底，随页面一起滚动 */
+html{background:var(--paper)}
+html.night{--paper:#1f1d1a}
 body.has-bg{background-image:linear-gradient(rgba(250,249,247,.82),rgba(250,249,247,.82)),var(--reader-bg)!important;
-  background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+  background-size:100% 100%!important;background-position:top center!important;
+  background-attachment:scroll!important;background-repeat:no-repeat!important;min-height:100vh}
 body.night.has-bg{background-image:linear-gradient(rgba(31,29,26,.90),rgba(31,29,26,.90)),var(--reader-bg)!important}
 .bg-panel{position:fixed;right:22px;bottom:76px;z-index:21;width:250px;max-height:78vh;overflow:auto;
   background:var(--card);border:1px solid var(--oat);border-radius:24px;padding:14px;box-shadow:var(--clay-shadow)}
