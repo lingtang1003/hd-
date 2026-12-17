@@ -15,7 +15,7 @@ a{color:var(--peach);text-decoration:none}
 a:hover{text-decoration:underline}
 .progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--peach),var(--rose),var(--lilac));z-index:99;transition:width .1s linear}
 .reader-header{position:relative;padding:46px 32px 34px;text-align:center;border-bottom:1px solid var(--line)}
-.reader-header .back{position:absolute;left:32px;top:28px;font-family:var(--sans);font-size:14px;color:var(--ink2)}
+.reader-header .back{position:absolute;left:32px;top:28px;font-family:var(--sans);font-size:14px;color:var(--ink2);z-index:2}
 .reader-header .cp{font-family:var(--sans);font-size:13px;letter-spacing:.16em;color:var(--peach);font-weight:700}
 .reader-header h1{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:12px auto 14px;max-width:900px}
 .reader-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-family:var(--sans);font-size:13px}
@@ -61,7 +61,7 @@ body.night{--paper:#1f1d1a;--ink:#f7f3ec;--ink2:#d3cbbf;--muted:#9f9588;
   --card:#2a2723;--oat:#4a433a;--oat-light:#3a352e}
 .reader-header{border-bottom:1px solid var(--oat);background:#fff;overflow:hidden}
 body.night .reader-header{background:var(--card)}
-.reader-deco{position:relative;height:86px;margin:-46px -32px 26px;overflow:hidden;
+.reader-deco{position:relative;height:86px;margin:-46px -32px 26px;overflow:hidden;pointer-events:none;
   background:linear-gradient(120deg,#ffe1e3 0%,#ece7ff 45%,#d8f4ff 100%)}
 body.night .reader-deco{background:linear-gradient(120deg,#3b2429 0%,#2b2440 45%,#1c3038 100%)}
 .reader-deco .bfly{position:absolute;width:60px;height:auto;opacity:.75;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.2))}
