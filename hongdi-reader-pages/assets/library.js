@@ -2,13 +2,13 @@
 (function(){
   var data=JSON.parse(document.getElementById('lib-data').textContent);
   var KEY='hongdi-lib-filter';
-  var state={q:'',status:'all',len:'all',cp:'all',tag:'all',sort:'no'};
+  var state={q:'',status:'all',len:'all',cp:'all',sort:'no'};
   try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');
     for(var k in state){if(saved[k]!==undefined) state[k]=saved[k];}}catch(e){}
   var $=function(s){return document.querySelector(s)};
   var list=$('#lib-list'), count=$('#lib-count'), search=$('#lib-search');
   var pills=Array.prototype.slice.call(document.querySelectorAll('.lib-pill'));
-  var selCp=$('#lib-cp'), selTag=$('#lib-tag'), selSort=$('#lib-sort');
+  var selCp=$('#lib-cp'), selSort=$('#lib-sort');
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
   function fmt(n){return n<1000?(n+' 字'):(n<10000?((n/1000).toFixed(1)+' 千字'):((n/10000).toFixed(1)+' 万字'))}
   function norm(s){return (s||'').toLowerCase().replace(/\s+/g,'')}
@@ -19,9 +19,8 @@
     if(state.len==='mid'&&(s.chars<5000||s.chars>=30000)) return false;
     if(state.len==='long'&&s.chars<30000) return false;
     if(state.cp!=='all'&&s.cp!==state.cp) return false;
-    if(state.tag!=='all'&&s.tags.indexOf(state.tag)<0) return false;
     var q=norm(state.q);
-    if(q){var hay=norm([s.title,s.author,s.cp,s.tags.join(' '),s.no].join(' '));
+    if(q){var hay=norm([s.title,s.author,s.cp,s.no].join(' '));
       if(hay.indexOf(q)<0) return false;}
     return true;
   }
@@ -33,8 +32,6 @@
     var a=el('a',null,s.title);a.href=s.url;name.appendChild(a);
     var by=el('div','lib-byline');
     by.appendChild(el('span',null,'by '+(s.author||'未标注')));
-    if(s.tags.length) by.appendChild(el('span','lib-tag',s.tags.slice(0,3).join(' · ')));
-    if(s.warn) by.appendChild(el('span','lib-warn','内容提示'));
     name.appendChild(by);r.appendChild(name);
     var st=el('span','lib-status');
     var d=el('span','lib-dot '+(s.done?'done':'wip'));st.appendChild(d);
@@ -71,7 +68,7 @@
       var on=p.dataset.k==='status'?(p.dataset.v===state.status):(p.dataset.v===state.len);
       p.classList.toggle('is-active',on);
     });
-    selCp.value=state.cp;selTag.value=state.tag;selSort.value=state.sort;
+    selCp.value=state.cp;selSort.value=state.sort;
     search.value=state.q;save();
   }
   search.addEventListener('input',function(){state.q=search.value;render()});
@@ -85,10 +82,9 @@
     render();
   })});
   selCp.addEventListener('change',function(){state.cp=selCp.value;render()});
-  selTag.addEventListener('change',function(){state.tag=selTag.value;render()});
   selSort.addEventListener('change',function(){state.sort=selSort.value;render()});
   $('#lib-reset').addEventListener('click',function(){
-    state={q:'',status:'all',len:'all',cp:'all',tag:'all',sort:'no'};render();
+    state={q:'',status:'all',len:'all',cp:'all',sort:'no'};render();
   });
   var ft=$('#lib-filter-toggle'), bar=$('.lib-bar');
   ft.addEventListener('click',function(){

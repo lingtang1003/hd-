@@ -23,8 +23,6 @@ a:hover{text-decoration:underline}
 body.night .chip{background:var(--card)}
 .chip.status{background:var(--mint);color:#fff;border-color:transparent}
 .chip.status-wip{background:var(--lemon);color:#fff;border-color:transparent}
-.chip.warn{background:var(--rose);color:#fff;border-color:transparent}
-.chip.tag{background:var(--lilac);color:#fff;border-color:transparent}
 .reader-shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;max-width:1280px;margin:0 auto;padding:38px 32px 100px}
 .reader-toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;
   background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-family:var(--sans)}
@@ -78,8 +76,6 @@ body.night .reader-deco{background:linear-gradient(120deg,#3b2429 0%,#2b2440 45%
 .reader-meta .chip{font-weight:600;letter-spacing:.02em;border:1px solid var(--oat);box-shadow:var(--clay-shadow)}
 .chip.status{background:#078a52;color:#fff}
 .chip.status-wip{background:#9d6a09;color:#fff}
-.chip.warn{background:#d62f55;color:#fff}
-.chip.tag{background:#43089f;color:#fff}
 .reader-toc{border:1px dashed var(--oat);border-radius:24px;box-shadow:var(--clay-shadow)}
 .reader-toc h3{letter-spacing:1.08px;text-transform:uppercase;font-weight:600}
 .reader-body h2{font-family:'Inter','Noto Sans SC',sans-serif;font-weight:600;letter-spacing:-1.32px;
